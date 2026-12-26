@@ -4,6 +4,8 @@
 
 ### Added
 
+- CC: Tweaked alarm peripheral
+
 ### Changed
 
 ### Deprecated

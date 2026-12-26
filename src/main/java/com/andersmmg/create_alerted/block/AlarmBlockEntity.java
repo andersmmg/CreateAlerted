@@ -54,6 +54,7 @@ public class AlarmBlockEntity extends SmartBlockEntity implements IRedstoneLinka
     private long lastPoweredChangeTime = -1;
     private boolean wasPowered = false;
     private int color = DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF;
+    private @Nullable Boolean alarmOverride = null;
 
     public AlarmBlockEntity(BlockPos pos, BlockState blockState) {
         super(CreateAlerted.ALARM_BLOCK_ENTITY.get(), pos, blockState);
@@ -148,24 +149,34 @@ public class AlarmBlockEntity extends SmartBlockEntity implements IRedstoneLinka
     public void setReceivedStrength(int power) {
         this.receivedSignal = power;
         setChanged();
-        if (level != null) {
-            BlockState state = level.getBlockState(worldPosition);
-            if (state.getBlock() instanceof AlarmBlock) {
-                boolean shouldBePowered = power > 0 || level.hasNeighborSignal(worldPosition);
-                boolean currentlyPowered = state.getValue(AlarmBlock.POWERED);
-                if (shouldBePowered != currentlyPowered) {
-                    BlockState newState = state.setValue(AlarmBlock.POWERED, shouldBePowered);
-                    if (shouldBePowered) {
-                        newState = newState.setValue(AlarmBlock.LIGHT, shouldLightBeOn(level.getGameTime()));
-                    } else {
-                        newState = newState.setValue(AlarmBlock.LIGHT, false);
-                    }
-                    level.setBlock(worldPosition, newState, 3);
-                    if (shouldBePowered) {
-                        level.scheduleTick(worldPosition, state.getBlock(), 0);
-                    }
-                }
-            }
+        updatePoweredState();
+    }
+
+    public @Nullable Boolean getAlarmOverride() {
+        return alarmOverride;
+    }
+
+    public void setAlarmOverride(@Nullable Boolean on) {
+        alarmOverride = on;
+        updatePoweredState();
+    }
+
+    private void updatePoweredState() {
+        if (level == null || level.isClientSide) return;
+        BlockState state = level.getBlockState(worldPosition);
+        if (!(state.getBlock() instanceof AlarmBlock)) return;
+        boolean shouldBePowered = AlarmBlock.shouldBePowered(level, worldPosition);
+        boolean currentlyPowered = state.getValue(AlarmBlock.POWERED);
+        if (shouldBePowered == currentlyPowered) return;
+        BlockState newState = state.setValue(AlarmBlock.POWERED, shouldBePowered);
+        if (shouldBePowered) {
+            newState = newState.setValue(AlarmBlock.LIGHT, shouldLightBeOn(level.getGameTime()));
+        } else {
+            newState = newState.setValue(AlarmBlock.LIGHT, false);
+        }
+        level.setBlock(worldPosition, newState, 3);
+        if (shouldBePowered) {
+            level.scheduleTick(worldPosition, state.getBlock(), 0);
         }
     }
 

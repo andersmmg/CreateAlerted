@@ -291,8 +291,11 @@ public class AlarmBlock extends Block implements EntityBlock, IWrenchable {
         level.scheduleTick(pos, this, 0);
     }
 
-    private boolean shouldBePowered(Level level, BlockPos pos) {
-        if (level.hasNeighborSignal(pos)) return true;
-        return level.getBlockEntity(pos) instanceof AlarmBlockEntity be && be.getReceivedSignal() > 0;
+    static boolean shouldBePowered(Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof AlarmBlockEntity be) {
+            if (be.getAlarmOverride() != null) return be.getAlarmOverride();
+            if (be.getReceivedSignal() > 0) return true;
+        }
+        return level.hasNeighborSignal(pos);
     }
 }

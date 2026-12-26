@@ -2,6 +2,7 @@ package com.andersmmg.create_alerted;
 
 import com.andersmmg.create_alerted.block.*;
 import com.andersmmg.create_alerted.integration.SableCompat;
+import com.andersmmg.create_alerted.integration.computercraft.ComputerCraftCompat;
 import com.andersmmg.create_alerted.item.AlarmBlockItem;
 import com.andersmmg.create_alerted.menu.AlarmMenu;
 import com.andersmmg.create_alerted.network.AlarmFrequencyPayload;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -86,6 +88,9 @@ public class CreateAlerted {
         AllSoundEvents.SOUND_EVENTS.register(modEventBus);
 
         SableCompat.init();
+        if (ModList.get().isLoaded("computercraft")) {
+            ComputerCraftCompat.register(modEventBus);
+        }
 
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(AlarmTypeManager.INSTANCE));
         NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, event -> {
