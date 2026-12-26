@@ -4,8 +4,6 @@
 
 ### Added
 
-- CC: Tweaked alarm peripheral
-
 ### Changed
 
 ### Deprecated
@@ -13,6 +11,12 @@
 ### Removed
 
 ### Fixed
+
+## [0.2.3] - 2026-12-26
+
+### Added
+
+- CC: Tweaked alarm peripheral
 
 ## [0.2.2] - 2026-10-03
 
@@ -57,7 +61,8 @@
 
 - Initial release!
 
-[Unreleased]: https://github.com/andersmmg/CreateAlerted/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/andersmmg/CreateAlerted/compare/v0.2.3...HEAD
+[0.2.3]: https://github.com/andersmmg/CreateAlerted/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/andersmmg/CreateAlerted/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/andersmmg/CreateAlerted/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/andersmmg/CreateAlerted/compare/v0.1.1...v0.2.0
